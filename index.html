@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tanya & Vatsal — Save the Date</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-pale: #F5E8C0;
+    --cream: #FBF7EF;
+    --blush: #F2E0D8;
+    --dusty-rose: #C97B7B;
+    --mauve: #9B6B7A;
+    --deep: #2C1A2E;
+    --ink: #3D2B3F;
+    --sangeet-pink: #E91E8C;
+    --haldi-yellow: #F5C518;
+    --haldi-orange: #FF8C00;
+    --phere-red: #B22222;
+    --reception-navy: #1B2A5E;
+    --afterparty-purple: #6B21A8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Jost', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ===== ENVELOPE SECTION ===== */
+  #envelope-section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--deep) 0%, #4A2060 50%, var(--deep) 100%);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  #envelope-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: 
+      radial-gradient(circle at 20% 80%, rgba(201,168,76,0.15) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(201,168,76,0.1) 0%, transparent 50%);
+  }
+
+  .petals {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .petal {
+    position: absolute;
+    top: -20px;
+    font-size: 18px;
+    animation: petalFall linear infinite;
+    opacity: 0;
+  }
+
+  @keyframes petalFall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 0.8; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  .tap-hint {
+    position: absolute;
+    bottom: 40px;
+    color: rgba(255,255,255,0.5);
+    font-family: 'Jost', sans-serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.9; }
+  }
+
+  /* ENVELOPE */
+  .envelope-wrapper {
+    position: relative;
+    width: 340px;
+    height: 240px;
+    transition: transform 0.3s ease;
+  }
+
+  .envelope-wrapper:hover {
+    transform: scale(1.03);
+  }
+
+  .envelope {
+    width: 100%;
+    height: 100%;
+    position: relative;
+  }
+
+  .env-body {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 220px;
+    background: linear-gradient(160deg, #EDD9A3 0%, #D4A843 50%, #C49020 100%);
+    border-radius: 4px 4px 10px 10px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+
+  .env-body::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 170px solid rgba(0,0,0,0.1);
+    border-right: 170px solid transparent;
+    border-bottom: 110px solid rgba(0,0,0,0.05);
+  }
+
+  .env-body::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 0;
+    height: 0;
+    border-right: 170px solid rgba(255,255,255,0.08);
+    border-left: 170px solid transparent;
+    border-bottom: 110px solid rgba(255,255,255,0.04);
+  }
+
+  .env-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 140px;
+    transform-origin: top center;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 10;
+  }
+
+  .env-flap-inner {
+    width: 100%;
+    height: 100%;
+    clip-path: polygon(0% 0%, 50% 100%, 100% 0%);
+    background: linear-gradient(180deg, #C49020 0%, #D4A843 100%);
+    filter: drop-shadow(0 5px 10px rgba(0,0,0,0.3));
+  }
+
+  .env-flap.open {
+    transform: rotateX(-180deg);
+  }
+
+  .env-seal {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 50px;
+    height: 50px;
+    background: radial-gradient(circle, #B22222 0%, #8B0000 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.4);
+    z-index: 11;
+    transition: opacity 0.3s ease;
+  }
+
+  /* INVITATION CARD */
+  .invitation-card {
+    position: absolute;
+    width: 300px;
+    min-height: 500px;
+    background: linear-gradient(160deg, #FBF7EF 0%, #F5E8C0 50%, #FBF7EF 100%);
+    border-radius: 12px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) translateY(60px) scaleY(0.3);
+    transform-origin: bottom center;
+    transition: all 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+    opacity: 0;
+    z-index: 5;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+    border: 1px solid var(--gold-light);
+    padding: 30px 24px;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .invitation-card::before {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  .card-inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  .card-open {
+    transform: translate(-50%, -100%) translateY(-80px) scaleY(1) !important;
+    opacity: 1 !important;
+    pointer-events: all !important;
+  }
+
+  /* Card Section 1 — Tanya weds Vatsal */
+  .card-section-1 {
+    text-align: center;
+    padding: 20px 10px 30px;
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+  }
+
+  .card-section-1 .bismillah {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .card-section-1 .names {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--deep);
+    line-height: 1.1;
+  }
+
+  .card-section-1 .weds {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: var(--gold);
+    margin: 8px 0;
+    display: block;
+  }
+
+  .quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    font-style: italic;
+    color: var(--mauve);
+    margin-top: 14px;
+    line-height: 1.6;
+  }
+
+  /* Card Section 2 — Save the Date */
+  .card-section-2 {
+    padding: 24px 10px;
+    text-align: center;
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+  }
+
+  .std-header {
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    color: var(--deep);
+    margin-bottom: 20px;
+  }
+
+  .flip-date {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .flip-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .flip-card {
+    width: 58px;
+    height: 66px;
+    perspective: 400px;
+    cursor: pointer;
+  }
+
+  .flip-card-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .flip-card:hover .flip-card-inner { transform: rotateX(180deg); }
+
+  .flip-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cinzel', serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--cream);
+  }
+
+  .flip-front {
+    background: linear-gradient(160deg, var(--deep) 0%, #4A2060 100%);
+  }
+
+  .flip-back {
+    background: linear-gradient(160deg, var(--gold) 0%, #8B6914 100%);
+    transform: rotateX(180deg);
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-align: center;
+    padding: 6px;
+  }
+
+  .flip-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 5px;
+  }
+
+  .flip-separator {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  /* Card Section 3 — Forever Us Carousel */
+  .card-section-3 {
+    padding: 24px 10px;
+    text-align: center;
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-style: italic;
+    color: var(--deep);
+    margin-bottom: 14px;
+  }
+
+  .carousel {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    height: 180px;
+    background: var(--blush);
+  }
+
+  .carousel-track {
+    display: flex;
+    transition: transform 0.5s ease;
+    height: 100%;
+  }
+
+  .carousel-slide {
+    min-width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    font-style: italic;
+    color: var(--mauve);
+    padding: 20px;
+    gap: 8px;
+  }
+
+  .carousel-emoji { font-size: 40px; }
+  .carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(201,168,76,0.8);
+    border: none;
+    color: white;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .carousel-btn.prev { left: 6px; }
+  .carousel-btn.next { right: 6px; }
+  .carousel-dots { display: flex; gap: 5px; justify-content: center; margin-top: 8px; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(201,168,76,0.3); cursor: pointer; }
+  .dot.active { background: var(--gold); }
+
+  /* Card Section 4 — Venue */
+  .card-section-4 {
+    padding: 24px 10px 10px;
+    text-align: center;
+  }
+
+  .venue-img {
+    width: 100%;
+    height: 130px;
+    background: linear-gradient(135deg, #2C1A2E 0%, #4A2060 100%);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    margin-bottom: 10px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .venue-img::after {
+    content: 'Tap to open in Maps →';
+    position: absolute;
+    bottom: 8px;
+    right: 10px;
+    font-size: 9px;
+    font-family: 'Jost', sans-serif;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 1px;
+  }
+
+  .venue-name {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--deep);
+    margin-bottom: 3px;
+  }
+
+  .venue-address {
+    font-size: 11px;
+    color: var(--mauve);
+    line-height: 1.5;
+  }
+
+  /* ===== EVENT SECTIONS ===== */
+  .event-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .event-inner {
+    max-width: 900px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .event-inner.reverse { direction: rtl; }
+  .event-inner.reverse > * { direction: ltr; }
+
+  .event-label {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .event-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .event-desc {
+    font-size: 15px;
+    line-height: 1.8;
+    opacity: 0.8;
+    margin-bottom: 20px;
+  }
+
+  .event-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 24px;
+  }
+
+  .event-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+  }
+
+  .event-meta-icon { font-size: 16px; }
+
+  .dress-code {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+
+  .dress-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-right: 4px;
+  }
+
+  .swatch {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.3);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    cursor: pointer;
+    transition: transform 0.2s;
+    position: relative;
+  }
+
+  .swatch:hover { transform: scale(1.2); }
+  .swatch:hover::after {
+    content: attr(data-name);
+    position: absolute;
+    bottom: -24px;
+    white-space: nowrap;
+    font-size: 9px;
+    background: rgba(0,0,0,0.7);
+    color: white;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'Jost', sans-serif;
+  }
+
+  .event-visual {
+    border-radius: 20px;
+    aspect-ratio: 3/4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 80px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 25px 70px rgba(0,0,0,0.2);
+  }
+
+  .event-visual .vis-decor {
+    position: absolute;
+    font-size: 120px;
+    opacity: 0.07;
+    bottom: -20px;
+    right: -20px;
+    pointer-events: none;
+  }
+
+  /* SANGEET */
+  #sangeet {
+    background: linear-gradient(135deg, #FCE4EC 0%, #F8BBD9 30%, #FCE4EC 100%);
+    color: #880E4F;
+  }
+
+  #sangeet .event-label { color: #E91E8C; }
+  #sangeet .event-visual {
+    background: linear-gradient(135deg, #E91E8C 0%, #880E4F 100%);
+  }
+
+  /* HALDI */
+  #haldi {
+    background: linear-gradient(135deg, #FFFDE7 0%, #FFF9C4 30%, #FFF3E0 100%);
+    color: #E65100;
+  }
+
+  #haldi .event-label { color: #F57C00; }
+  #haldi .event-visual {
+    background: linear-gradient(135deg, #FFD600 0%, #FF8C00 100%);
+  }
+
+  /* PHERE */
+  #phere {
+    background: linear-gradient(135deg, #FCE4EC 0%, #FFEBEE 30%, #FCE4EC 100%);
+    color: #7B1FA2;
+  }
+
+  #phere .event-label { color: var(--phere-red); }
+  #phere .event-visual {
+    background: linear-gradient(135deg, #B71C1C 0%, #880E4F 100%);
+  }
+
+  /* RECEPTION */
+  #reception {
+    background: linear-gradient(135deg, #E8EAF6 0%, #E3F2FD 30%, #E8EAF6 100%);
+    color: #1A237E;
+  }
+
+  #reception .event-label { color: var(--reception-navy); }
+  #reception .event-visual {
+    background: linear-gradient(135deg, #1B2A5E 0%, #283593 100%);
+  }
+
+  /* AFTERPARTY */
+  #afterparty {
+    background: linear-gradient(135deg, #EDE7F6 0%, #F3E5F5 30%, #EDE7F6 100%);
+    color: #4A148C;
+  }
+
+  #afterparty .event-label { color: var(--afterparty-purple); }
+  #afterparty .event-visual {
+    background: linear-gradient(135deg, #6B21A8 0%, #1B1B2F 100%);
+  }
+
+  /* ===== RSVP SECTION ===== */
+  #rsvp {
+    background: linear-gradient(135deg, var(--deep) 0%, #4A2060 100%);
+    padding: 100px 20px;
+    text-align: center;
+    color: var(--cream);
+  }
+
+  #rsvp .section-eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  #rsvp h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 300;
+    font-style: italic;
+    margin-bottom: 40px;
+  }
+
+  .rsvp-form {
+    max-width: 500px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .rsvp-input {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 8px;
+    padding: 14px 18px;
+    color: var(--cream);
+    font-family: 'Jost', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+
+  .rsvp-input::placeholder { color: rgba(255,255,255,0.3); }
+  .rsvp-input:focus { border-color: var(--gold); }
+
+  .rsvp-radio-group {
+    display: flex;
+    gap: 12px;
+  }
+
+  .rsvp-radio {
+    flex: 1;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 8px;
+    padding: 12px;
+    cursor: pointer;
+    text-align: center;
+    font-size: 13px;
+    transition: all 0.3s;
+    color: rgba(255,255,255,0.7);
+  }
+
+  .rsvp-radio.selected {
+    background: rgba(201,168,76,0.2);
+    border-color: var(--gold);
+    color: var(--gold-light);
+  }
+
+  .rsvp-btn {
+    background: linear-gradient(135deg, var(--gold) 0%, #8B6914 100%);
+    color: var(--deep);
+    border: none;
+    border-radius: 8px;
+    padding: 16px;
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 600;
+  }
+
+  .rsvp-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(201,168,76,0.3);
+  }
+
+  /* ===== CLOSING MESSAGE ===== */
+  #closing {
+    background: var(--cream);
+    padding: 100px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #closing::before {
+    content: '💐';
+    position: absolute;
+    font-size: 300px;
+    opacity: 0.04;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .closing-msg {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-style: italic;
+    color: var(--ink);
+    max-width: 600px;
+    margin: 0 auto 60px;
+    line-height: 1.9;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ===== ANIMATED NAMES ===== */
+  .animated-names {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+
+  .anim-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 10vw, 80px);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--deep);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .anim-name span {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: nameRise 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+
+  @keyframes nameRise {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .anim-name.vatsal { color: var(--deep); }
+  .anim-name.tanya { color: var(--dusty-rose); }
+
+  .heart-animated {
+    font-size: clamp(30px, 6vw, 50px);
+    animation: heartBeat 1.2s ease-in-out infinite;
+    display: inline-block;
+  }
+
+  @keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    14% { transform: scale(1.3); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.2); }
+    70% { transform: scale(1); }
+  }
+
+  .name-underline {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    animation: lineExpand 1.5s ease forwards 1s;
+    width: 0;
+  }
+
+  @keyframes lineExpand {
+    to { width: 100%; }
+  }
+
+  .forever-badge {
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: var(--gold);
+    text-align: center;
+    margin-top: 30px;
+    animation: fadeIn 1s ease forwards 2s;
+    opacity: 0;
+  }
+
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+
+  /* ===== SCROLL REVEALS ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 680px) {
+    .event-inner {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+
+    .event-inner.reverse { direction: ltr; }
+
+    .event-visual {
+      aspect-ratio: 16/9;
+      font-size: 50px;
+    }
+
+    .vis-decor { font-size: 80px !important; }
+
+    .event-title { font-size: 36px; }
+
+    .invitation-card {
+      width: 280px;
+    }
+
+    .envelope-wrapper {
+      width: 280px;
+      height: 200px;
+    }
+
+    #rsvp h2 { font-size: 36px; }
+  }
+
+  /* CONFETTI */
+  .confetti-piece {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    top: -10px;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 9999;
+    animation: confettiFall 3s ease-in forwards;
+  }
+
+  @keyframes confettiFall {
+    0% { opacity: 1; top: -10px; }
+    100% { opacity: 0; top: 110vh; }
+  }
+
+  /* ===== NAV DOTS ===== */
+  .nav-dots {
+    position: fixed;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 100;
+  }
+
+  .nav-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(44,26,46,0.2);
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 1px solid rgba(44,26,46,0.3);
+  }
+
+  .nav-dot.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    transform: scale(1.3);
+  }
+
+  /* RSVP Success */
+  .rsvp-success {
+    display: none;
+    animation: fadeIn 0.5s ease;
+    text-align: center;
+  }
+
+  .rsvp-success.show { display: block; }
+  .rsvp-success .big-emoji { font-size: 60px; margin-bottom: 16px; display: block; }
+  .rsvp-success h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-style: italic;
+    color: var(--gold-light);
+    margin-bottom: 10px;
+  }
+
+  .rsvp-success p { color: rgba(255,255,255,0.6); font-size: 14px; }
+</style>
+</head>
+<body>
+
+<!-- NAV DOTS -->
+<nav class="nav-dots" id="navDots">
+  <div class="nav-dot active" data-target="envelope-section" title="Invitation"></div>
+  <div class="nav-dot" data-target="sangeet" title="Sangeet"></div>
+  <div class="nav-dot" data-target="haldi" title="Haldi"></div>
+  <div class="nav-dot" data-target="phere" title="Phere"></div>
+  <div class="nav-dot" data-target="reception" title="Reception"></div>
+  <div class="nav-dot" data-target="afterparty" title="After Party"></div>
+  <div class="nav-dot" data-target="rsvp" title="RSVP"></div>
+  <div class="nav-dot" data-target="closing" title="Closing"></div>
+</nav>
+
+<!-- FALLING PETALS -->
+<div class="petals" id="petals"></div>
+
+<!-- ===== SECTION 1: ENVELOPE ===== -->
+<section id="envelope-section">
+  <div class="envelope-wrapper" id="envelopeWrapper">
+    <div class="envelope">
+      <div class="env-flap" id="envFlap">
+        <div class="env-flap-inner"></div>
+        <div class="env-seal" id="envSeal">💌</div>
+      </div>
+      <div class="env-body"></div>
+    </div>
+  </div>
+
+  <!-- THE INVITATION CARD (pops out on click) -->
+  <div class="invitation-card" id="invitationCard">
+    <div class="card-inner">
+
+      <!-- SECTION 1: Tanya weds Vatsal -->
+      <div class="card-section-1">
+        <div class="bismillah">✦ With love & joy ✦</div>
+        <div class="names">
+          Tanya
+          <span class="weds">weds</span>
+          Vatsal
+        </div>
+        <div class="quote">
+          "You are my today<br>and all of my tomorrows."
+        </div>
+      </div>
+
+      <!-- SECTION 2: Save the Date -->
+      <div class="card-section-2">
+        <div class="std-header">Save the Date</div>
+        <div class="flip-date">
+          <div class="flip-unit">
+            <div class="flip-card">
+              <div class="flip-card-inner">
+                <div class="flip-face flip-front">14</div>
+                <div class="flip-face flip-back">February 14th</div>
+              </div>
+            </div>
+            <div class="flip-label">Day</div>
+          </div>
+          <div class="flip-separator">·</div>
+          <div class="flip-unit">
+            <div class="flip-card">
+              <div class="flip-card-inner">
+                <div class="flip-face flip-front">FEB</div>
+                <div class="flip-face flip-back">Month of Love</div>
+              </div>
+            </div>
+            <div class="flip-label">Month</div>
+          </div>
+          <div class="flip-separator">·</div>
+          <div class="flip-unit">
+            <div class="flip-card">
+              <div class="flip-card-inner">
+                <div class="flip-face flip-front">2026</div>
+                <div class="flip-face flip-back">Our Year ✨</div>
+              </div>
+            </div>
+            <div class="flip-label">Year</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 3: Forever Us -->
+      <div class="card-section-3">
+        <div class="section-title">Forever Us 💕</div>
+        <div class="carousel" id="memCarousel">
+          <div class="carousel-track" id="memTrack">
+            <div class="carousel-slide">
+              <span class="carousel-emoji">☕</span>
+              <span>The coffee date that changed everything</span>
+            </div>
+            <div class="carousel-slide">
+              <span class="carousel-emoji">🌅</span>
+              <span>Watching sunsets and planning our future</span>
+            </div>
+            <div class="carousel-slide">
+              <span class="carousel-emoji">💃🕺</span>
+              <span>Dancing like no one was watching</span>
+            </div>
+            <div class="carousel-slide">
+              <span class="carousel-emoji">✈️</span>
+              <span>Every adventure is better together</span>
+            </div>
+            <div class="carousel-slide">
+              <span class="carousel-emoji">🌸</span>
+              <span>From strangers to soulmates</span>
+            </div>
+          </div>
+          <button class="carousel-btn prev" onclick="memSlide(-1)">‹</button>
+          <button class="carousel-btn next" onclick="memSlide(1)">›</button>
+        </div>
+        <div class="carousel-dots" id="memDots"></div>
+      </div>
+
+      <!-- SECTION 4: The Venue -->
+      <div class="card-section-4">
+        <div class="section-title">The Venue 🏛️</div>
+        <a href="https://maps.google.com/?q=The+Grand+Ballroom+Mumbai" target="_blank" style="text-decoration:none;">
+          <div class="venue-img">🏰</div>
+        </a>
+        <div class="venue-name">The Grand Palace Banquet</div>
+        <div class="venue-address">Linking Road, Bandra West<br>Mumbai, Maharashtra 400050</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="tap-hint">Tap to open your invitation</div>
+</section>
+
+<!-- ===== SANGEET ===== -->
+<section class="event-section" id="sangeet">
+  <div class="event-inner reveal">
+    <div>
+      <div class="event-label">Night 1 ✦ The Celebration</div>
+      <div class="event-title">Sangeet</div>
+      <div class="event-desc">
+        An evening of music, dance, and unbridled joy. Let your feet move to the rhythm as our families come together for a night that'll be remembered forever.
+      </div>
+      <div class="event-meta">
+        <div class="event-meta-row"><span class="event-meta-icon">📅</span> Friday, February 13, 2026</div>
+        <div class="event-meta-row"><span class="event-meta-icon">🕖</span> 6:30 PM onwards</div>
+        <div class="event-meta-row"><span class="event-meta-icon">📍</span> The Grand Palace Banquet, Bandra</div>
+      </div>
+      <div class="dress-code">
+        <span class="dress-label">Dress Code:</span>
+        <div class="swatch" style="background:#E91E8C" data-name="Hot Pink"></div>
+        <div class="swatch" style="background:#FF6B9D" data-name="Rose Pink"></div>
+        <div class="swatch" style="background:#9C27B0" data-name="Purple"></div>
+        <div class="swatch" style="background:#FF9800" data-name="Orange"></div>
+        <div class="swatch" style="background:#FFD700" data-name="Gold"></div>
+      </div>
+    </div>
+    <div class="event-visual">
+      🎶
+      <span class="vis-decor">🎵</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HALDI ===== -->
+<section class="event-section" id="haldi">
+  <div class="event-inner reverse reveal">
+    <div>
+      <div class="event-label">Morning Ritual ✦ Blessings</div>
+      <div class="event-title">Haldi</div>
+      <div class="event-desc">
+        A sacred morning ritual drenched in golden turmeric and blessings. Come splash some haldi, share some laughter, and shower the couple with love.
+      </div>
+      <div class="event-meta">
+        <div class="event-meta-row"><span class="event-meta-icon">📅</span> Saturday, February 14, 2026</div>
+        <div class="event-meta-row"><span class="event-meta-icon">🕙</span> 10:00 AM</div>
+        <div class="event-meta-row"><span class="event-meta-icon">📍</span> Tanya's Residence, Juhu</div>
+      </div>
+      <div class="dress-code">
+        <span class="dress-label">Dress Code:</span>
+        <div class="swatch" style="background:#FFD700" data-name="Yellow"></div>
+        <div class="swatch" style="background:#FF8C00" data-name="Marigold"></div>
+        <div class="swatch" style="background:#90EE90" data-name="Lime Green"></div>
+        <div class="swatch" style="background:#FFA500" data-name="Saffron"></div>
+        <span style="font-size:11px; opacity:0.7; margin-left:4px;">(wear what you don't mind staining!)</span>
+      </div>
+    </div>
+    <div class="event-visual">
+      🌼
+      <span class="vis-decor">✨</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PHERE ===== -->
+<section class="event-section" id="phere">
+  <div class="event-inner reveal">
+    <div>
+      <div class="event-label">The Sacred Ceremony ✦ Union</div>
+      <div class="event-title">Phere</div>
+      <div class="event-desc">
+        Seven vows. Seven circles around the sacred fire. The moment two souls become one — forever bound by love, tradition, and the blessings of all who gather.
+      </div>
+      <div class="event-meta">
+        <div class="event-meta-row"><span class="event-meta-icon">📅</span> Saturday, February 14, 2026</div>
+        <div class="event-meta-row"><span class="event-meta-icon">🕚</span> 11:00 AM — 2:00 PM</div>
+        <div class="event-meta-row"><span class="event-meta-icon">📍</span> The Grand Palace Banquet, Bandra</div>
+      </div>
+      <div class="dress-code">
+        <span class="dress-label">Dress Code:</span>
+        <div class="swatch" style="background:#B22222" data-name="Deep Red"></div>
+        <div class="swatch" style="background:#DC143C" data-name="Crimson"></div>
+        <div class="swatch" style="background:#C2185B" data-name="Maroon Pink"></div>
+        <div class="swatch" style="background:#880E4F" data-name="Deep Magenta"></div>
+        <div class="swatch" style="background:#FF6F00" data-name="Amber"></div>
+      </div>
+    </div>
+    <div class="event-visual">
+      🔥
+      <span class="vis-decor">🕉️</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RECEPTION ===== -->
+<section class="event-section" id="reception">
+  <div class="event-inner reverse reveal">
+    <div>
+      <div class="event-label">Evening Celebration ✦ Grand</div>
+      <div class="event-title">Reception</div>
+      <div class="event-desc">
+        An evening of elegance where Mr. & Mrs. Vatsal welcome you as a married couple for the first time. Dinner, dancing, and memories that last a lifetime.
+      </div>
+      <div class="event-meta">
+        <div class="event-meta-row"><span class="event-meta-icon">📅</span> Saturday, February 14, 2026</div>
+        <div class="event-meta-row"><span class="event-meta-icon">🕖</span> 7:00 PM — 11:00 PM</div>
+        <div class="event-meta-row"><span class="event-meta-icon">📍</span> The Grand Palace Banquet, Bandra</div>
+      </div>
+      <div class="dress-code">
+        <span class="dress-label">Dress Code:</span>
+        <div class="swatch" style="background:#1B2A5E" data-name="Navy"></div>
+        <div class="swatch" style="background:#1565C0" data-name="Royal Blue"></div>
+        <div class="swatch" style="background:#C9A84C" data-name="Gold"></div>
+        <div class="swatch" style="background:#E8E8E8" data-name="Silver"></div>
+        <div class="swatch" style="background:#2E2E2E" data-name="Black"></div>
+        <span style="font-size:11px; opacity:0.7; margin-left:4px;">(Black tie preferred)</span>
+      </div>
+    </div>
+    <div class="event-visual" style="background: linear-gradient(135deg, #1B2A5E 0%, #283593 100%);">
+      🥂
+      <span class="vis-decor">⭐</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== AFTER PARTY ===== -->
+<section class="event-section" id="afterparty">
+  <div class="event-inner reveal">
+    <div>
+      <div class="event-label">Night 2 ✦ Let Loose</div>
+      <div class="event-title">After Party</div>
+      <div class="event-desc">
+        The night is young and so are we. Join the newlyweds for an electric after party — cocktails, beats, and pure celebration energy till the early hours.
+      </div>
+      <div class="event-meta">
+        <div class="event-meta-row"><span class="event-meta-icon">📅</span> Saturday, February 14, 2026</div>
+        <div class="event-meta-row"><span class="event-meta-icon">🕚</span> 11:00 PM — Late</div>
+        <div class="event-meta-row"><span class="event-meta-icon">📍</span> Sky Lounge, The Grand Palace</div>
+      </div>
+      <div class="dress-code">
+        <span class="dress-label">Dress Code:</span>
+        <div class="swatch" style="background:#6B21A8" data-name="Purple"></div>
+        <div class="swatch" style="background:#1B1B2F" data-name="Midnight"></div>
+        <div class="swatch" style="background:#E91E8C" data-name="Neon Pink"></div>
+        <div class="swatch" style="background:#00BCD4" data-name="Electric Blue"></div>
+        <span style="font-size:11px; opacity:0.7; margin-left:4px;">(Festive & fun!)</span>
+      </div>
+    </div>
+    <div class="event-visual">
+      🎉
+      <span class="vis-decor">🌙</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RSVP ===== -->
+<section id="rsvp">
+  <div class="section-eyebrow">Will You Join Us?</div>
+  <h2>RSVP</h2>
+
+  <div class="rsvp-form" id="rsvpForm">
+    <input class="rsvp-input" type="text" placeholder="Your Full Name" id="rsvpName">
+    <input class="rsvp-input" type="email" placeholder="Email Address" id="rsvpEmail">
+    <input class="rsvp-input" type="tel" placeholder="Phone Number" id="rsvpPhone">
+
+    <div class="rsvp-radio-group">
+      <div class="rsvp-radio selected" onclick="selectAttending(this, 'yes')">✅ Joyfully Attending</div>
+      <div class="rsvp-radio" onclick="selectAttending(this, 'no')">💔 Unable to Attend</div>
+    </div>
+
+    <input class="rsvp-input" type="number" placeholder="Number of Guests (including yourself)" min="1" max="10" id="rsvpGuests">
+
+    <button class="rsvp-btn" onclick="submitRSVP()">CONFIRM MY RSVP ✨</button>
+  </div>
+
+  <div class="rsvp-success" id="rsvpSuccess">
+    <span class="big-emoji">🎊</span>
+    <h3>We can't wait to celebrate with you!</h3>
+    <p>We've received your RSVP. Get ready for the most beautiful day!</p>
+  </div>
+</section>
+
+<!-- ===== CLOSING MESSAGE ===== -->
+<section id="closing">
+  <div class="closing-msg reveal">
+    "Some people are lucky enough to meet their person in this lifetime — we found ours in each other. 
+    Your presence won't just fill a seat; it will fill our hearts. Come celebrate love, life, and a new beginning with us. 
+    We promise it'll be a night written in the stars."
+    <br><br>
+    <em>— With all our love, Tanya & Vatsal</em>
+  </div>
+
+  <div class="animated-names">
+    <div class="anim-name vatsal">
+      <span style="animation-delay:0.1s">V</span><span style="animation-delay:0.2s">a</span><span style="animation-delay:0.3s">t</span><span style="animation-delay:0.4s">s</span><span style="animation-delay:0.5s">a</span><span style="animation-delay:0.6s">l</span>
+      <div class="name-underline"></div>
+    </div>
+    <div class="heart-animated">💗</div>
+    <div class="anim-name tanya">
+      <span style="animation-delay:0.7s">T</span><span style="animation-delay:0.8s">a</span><span style="animation-delay:0.9s">n</span><span style="animation-delay:1.0s">y</span><span style="animation-delay:1.1s">a</span>
+      <div class="name-underline" style="animation-delay:1.5s"></div>
+    </div>
+  </div>
+
+  <span class="forever-badge">✦ Forever & Always ✦</span>
+</section>
+
+<script>
+  // ===== PETALS =====
+  const petalsEl = document.getElementById('petals');
+  const petalEmojis = ['🌸','🌺','🌹','✿','❀','🌷'];
+
+  function spawnPetal() {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = petalEmojis[Math.floor(Math.random() * petalEmojis.length)];
+    p.style.left = Math.random() * 100 + '%';
+    p.style.fontSize = (12 + Math.random() * 16) + 'px';
+    p.style.animationDuration = (5 + Math.random() * 7) + 's';
+    p.style.animationDelay = (Math.random() * 3) + 's';
+    petalsEl.appendChild(p);
+    p.addEventListener('animationend', () => p.remove());
+  }
+
+  setInterval(spawnPetal, 600);
+
+  // ===== ENVELOPE OPEN =====
+  let cardOpen = false;
+
+  document.getElementById('envelope-section').addEventListener('click', function() {
+    if (cardOpen) return;
+    cardOpen = true;
+
+    const flap = document.getElementById('envFlap');
+    const seal = document.getElementById('envSeal');
+    const card = document.getElementById('invitationCard');
+
+    seal.style.opacity = '0';
+    setTimeout(() => {
+      flap.classList.add('open');
+    }, 200);
+
+    setTimeout(() => {
+      card.classList.add('card-open');
+    }, 800);
+
+    // Hide tap hint
+    document.querySelector('.tap-hint').style.opacity = '0';
+  });
+
+  // ===== CAROUSEL =====
+  let memIndex = 0;
+  const memTrack = document.getElementById('memTrack');
+  const memSlides = memTrack.querySelectorAll('.carousel-slide');
+  const memDotsEl = document.getElementById('memDots');
+
+  // Build dots
+  memSlides.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.onclick = () => goMemSlide(i);
+    memDotsEl.appendChild(d);
+  });
+
+  function goMemSlide(i) {
+    memIndex = i;
+    memTrack.style.transform = `translateX(-${memIndex * 100}%)`;
+    document.querySelectorAll('#memDots .dot').forEach((d, j) => d.classList.toggle('active', j === i));
+  }
+
+  function memSlide(dir) {
+    memIndex = (memIndex + dir + memSlides.length) % memSlides.length;
+    goMemSlide(memIndex);
+  }
+
+  // Auto advance carousel
+  setInterval(() => { memSlide(1); }, 3000);
+
+  // ===== RSVP =====
+  let attendingValue = 'yes';
+
+  function selectAttending(el, val) {
+    attendingValue = val;
+    document.querySelectorAll('.rsvp-radio').forEach(r => r.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  function submitRSVP() {
+    const name = document.getElementById('rsvpName').value.trim();
+    if (!name) {
+      document.getElementById('rsvpName').style.borderColor = '#C97B7B';
+      document.getElementById('rsvpName').focus();
+      return;
+    }
+    document.getElementById('rsvpForm').style.display = 'none';
+    document.getElementById('rsvpSuccess').classList.add('show');
+    launchConfetti();
+  }
+
+  function launchConfetti() {
+    const colors = ['#C9A84C','#E91E8C','#6B21A8','#FF8C00','#1B2A5E','#B22222'];
+    for (let i = 0; i < 80; i++) {
+      setTimeout(() => {
+        const c = document.createElement('div');
+        c.className = 'confetti-piece';
+        c.style.left = Math.random() * 100 + 'vw';
+        c.style.background = colors[Math.floor(Math.random() * colors.length)];
+        c.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+        c.style.width = c.style.height = (6 + Math.random() * 8) + 'px';
+        c.style.animationDuration = (2 + Math.random() * 2) + 's';
+        c.style.transform = `rotate(${Math.random() * 360}deg)`;
+        document.body.appendChild(c);
+        c.addEventListener('animationend', () => c.remove());
+      }, i * 40);
+    }
+  }
+
+  // ===== SCROLL REVEAL =====
+  const reveals = document.querySelectorAll('.reveal');
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.15 });
+
+  reveals.forEach(r => revealObs.observe(r));
+
+  // ===== NAV DOTS =====
+  const sections = ['envelope-section','sangeet','haldi','phere','reception','afterparty','rsvp','closing'];
+  const navDots = document.querySelectorAll('.nav-dot');
+
+  navDots.forEach((dot, i) => {
+    dot.addEventListener('click', () => {
+      document.getElementById(sections[i]).scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  const navObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const idx = sections.indexOf(e.target.id);
+        navDots.forEach((d, i) => d.classList.toggle('active', i === idx));
+      }
+    });
+  }, { threshold: 0.5 });
+
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) navObs.observe(el);
+  });
+
+  // ===== TRIGGER NAME ANIMATION ON SCROLL =====
+  const closingObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        document.querySelectorAll('.anim-name span').forEach(s => {
+          s.style.animationPlayState = 'running';
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+
+  const closingEl = document.getElementById('closing');
+  if (closingEl) closingObs.observe(closingEl);
+
+  // Pause name animations initially
+  document.querySelectorAll('.anim-name span').forEach(s => {
+    s.style.animationPlayState = 'paused';
+  });
+</script>
+</body>
+</html>
